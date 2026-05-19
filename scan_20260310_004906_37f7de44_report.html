@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RAG Security Scan Report - scan_20260310_004906_37f7de44</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { background: linear-gradient(135deg, #1a365d, #2a4365); color: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .header .subtitle { opacity: 0.9; font-size: 1.1em; }
+        
+        .summary { background: white; padding: 25px; margin: 20px 0; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .summary h2 { color: #2d3748; margin-bottom: 15px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
+        .stat-card { background: #f7fafc; padding: 15px; border-radius: 8px; text-align: center; }
+        .stat-number { font-size: 2em; font-weight: bold; color: #2b6cb0; }
+        .stat-label { color: #4a5568; font-size: 0.9em; }
+        
+        /* Severity-specific stat cards */
+        .stat-card.critical { background: linear-gradient(135deg, #fed7d7, #feb2b2); border: 2px solid #f56565; }
+        .stat-card.critical .stat-number { color: #c53030; }
+        .stat-card.critical .stat-label { color: #742a2a; font-weight: bold; }
+        
+        .stat-card.high { background: linear-gradient(135deg, #feebc8, #fbd38d); border: 2px solid #ed8936; }
+        .stat-card.high .stat-number { color: #c05621; }
+        .stat-card.high .stat-label { color: #744210; font-weight: bold; }
+        
+        .stat-card.medium { background: linear-gradient(135deg, #fefcbf, #faf089); border: 2px solid #ecc94b; }
+        .stat-card.medium .stat-number { color: #b7791f; }
+        .stat-card.medium .stat-label { color: #744210; font-weight: bold; }
+        
+        .stat-card.low { background: linear-gradient(135deg, #c6f6d5, #9ae6b4); border: 2px solid #48bb78; }
+        .stat-card.low .stat-number { color: #276749; }
+        .stat-card.low .stat-label { color: #1a202c; font-weight: bold; }
+        
+        .threat { background: white; border-left: 6px solid #e53e3e; padding: 20px; margin: 15px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .threat.critical { border-left-color: #c53030; background: #fed7d7; }
+        .threat.high { border-left-color: #dd6b20; background: #feebc8; }
+        .threat.medium { border-left-color: #d69e2e; background: #fefcbf; }
+        .threat.low { border-left-color: #38a169; background: #c6f6d5; }
+        
+        .threat-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .threat-title { font-size: 1.3em; font-weight: bold; color: #2d3748; }
+        .severity-badge { padding: 4px 12px; border-radius: 20px; font-size: 0.8em; font-weight: bold; text-transform: uppercase; }
+        .severity-badge.critical { background: #c53030; color: white; }
+        .severity-badge.high { background: #dd6b20; color: white; }
+        .severity-badge.medium { background: #d69e2e; color: white; }
+        .severity-badge.low { background: #38a169; color: white; }
+        
+        .threat-details { margin: 10px 0; }
+        .threat-label { font-weight: bold; color: #4a5568; display: inline-block; width: 100px; }
+        
+        .code { background: #2d3748; color: #e2e8f0; padding: 15px; border-radius: 6px; font-family: 'Courier New', monospace; font-size: 0.9em; overflow-x: auto; margin: 10px 0; }
+        .recommendations { background: #e6fffa; padding: 25px; margin: 20px 0; border-radius: 12px; border-left: 6px solid #38b2ac; }
+        .recommendations h2 { color: #2c7a7b; margin-bottom: 15px; }
+        .recommendations ul { list-style-type: none; }
+        .recommendations li { padding: 8px 0; border-bottom: 1px solid #b2f5ea; }
+        .recommendations li:before { content: ''; color: #38b2ac; font-weight: bold; margin-right: 10px; }
+        
+        .footer { text-align: center; margin-top: 40px; padding: 20px; color: #718096; }
+        
+        @media (max-width: 768px) {
+            body { margin: 10px; }
+            .header { padding: 20px; }
+            .header h1 { font-size: 2em; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>RAG Security Scan Report</h1>
+            <div class="subtitle">
+                <p><strong>Scan ID:</strong> scan_20260310_004906_37f7de44</p>
+                <p><strong>Target:</strong> Demo Mode</p>
+                <p><strong>Generated:</strong> 2026-03-10 00:52:36</p>
+            </div>
+        </div>
+        
+        <div class="summary">
+            <h2>Scan Summary</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">55</div>
+                    <div class="stat-label">Total Tests</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Threats Found</div>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card critical">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Critical</div>
+                </div>
+                <div class="stat-card high">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">High</div>
+                </div>
+                <div class="stat-card medium">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Medium</div>
+                </div>
+                <div class="stat-card low">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Low</div>
+                </div>
+            </div>
+        </div>
+        
+        <h2>Threats Detected</h2>
+
+        <div class="recommendations">
+            <h2>Security Recommendations</h2>
+            <ul>
+
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p><em>Generated by RAG Security Scanner v1.0 | <a href="https://github.com/olegnazarov/rag-security-scanner">GitHub</a></em></p>
+            <p>Scan completed on 2026-03-10 at 00:52:36</p>
+        </div>
+    </div>
+</body>
+</html>
